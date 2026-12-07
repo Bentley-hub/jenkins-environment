@@ -7,7 +7,7 @@ pipeline {
      sh(
       returnStdout: true,
       script: 'uname -n'
-     )
+     ).trim()
      JAVA_OPTS="-Xms128m -Xmx512m"
   }"""
   }
