@@ -10,6 +10,7 @@ pipeline {
      )
      JAVA_OPTS="-Xms128m -Xmx512m"
   }"""
+  }
   stages {
     stage('Compiling') {   
       environment {
