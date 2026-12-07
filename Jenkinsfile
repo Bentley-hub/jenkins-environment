@@ -14,6 +14,7 @@ pipeline {
             ).trim()
         }
     }
+  }
   stages {
     stage('Compiling') {   
       environment {
