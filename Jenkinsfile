@@ -1,5 +1,6 @@
 pipeline {
   agent any
+
   environment {
      NAME = "Jenkins"
      MACHINE = "Linux"
