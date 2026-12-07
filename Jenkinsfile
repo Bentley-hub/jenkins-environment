@@ -3,14 +3,17 @@ pipeline {
 
   environment {
      NAME = "Jenkins"
-     MACHINE = """${
-     sh(
-      returnStdout: true,
-      script: 'uname -n'
-     ).trim()
-     JAVA_OPTS="-Xms128m -Xmx512m"
-  }"""
+     JAVA_OPTS = "-Xmxs128m -Xmx512m"
   }
+  stage('display the machine name') {
+    steps {
+        script {
+            env.MACHINE = sh(
+                script: 'uname -n',
+                returnStdout: true
+            ).trim()
+        }
+    }
   stages {
     stage('Compiling') {   
       environment {
